@@ -3,142 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIRTA-PEKA: peta kehilangan air PDAM</title>
-<meta name="description" content="Prototipe analisis kehilangan air 398 BUMD Air Minum Indonesia, dengan simulator untuk Kota Pekalongan.">
+<title>TIRTA-PEKA: dashboard kehilangan air PDAM</title>
+<meta name="description" content="Dashboard kehilangan air 398 PDAM di Indonesia dan simulasi untuk Kota Pekalongan.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z' fill='%23257de0'/></svg>">
 <style>
-:root{color-scheme:light;--page:#f3f6f9;--card:#fff;--ink:#191919;--ink2:#5c6166;--grid:#e3e7eb;--blue:#257de0;--blue-btn:#2370cd;--blue-soft:#cce3fd;--orange:#f47230;--red:#ec4647}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0d0f;--card:#191919;--ink:#efefef;--ink2:#a5a9ad;--grid:#303030;--blue:#338ced;--blue-btn:#2370cd;--blue-soft:#0f4a96;--orange:#e76624;--red:#eb6263}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-.wrap{max-width:1080px;margin:auto;padding-inline:20px}
-header{padding-block:20px;display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.brand{font-weight:700}
-nav{display:flex;flex-wrap:wrap;gap:4px 18px}
-a{color:var(--blue-btn)}@media(prefers-color-scheme:dark){a{color:#84b9f3}}
-h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.12;letter-spacing:-.02em;margin:24px 0 12px;max-width:20ch;text-wrap:balance}
-h2{font-size:1.45rem;line-height:1.25;margin:0 0 6px;text-wrap:balance}
-h3{font-size:1rem;margin:0 0 4px}
-p{margin:0 0 12px;max-width:68ch}.mut{color:var(--ink2)}.small{font-size:.875rem}
-section{margin-block:44px}
-.card{background:var(--card);border-radius:10px;padding:22px;min-width:0}
-.pipe{display:flex;gap:2px;height:64px;margin:24px 0 8px;max-width:1080px}
-.pipe div{display:flex;align-items:center;padding-inline:16px;color:#fff;font-weight:650;font-size:1.15rem;min-width:0;white-space:nowrap}
-.pipe .ok{background:var(--blue-btn);border-radius:32px 4px 4px 32px}
-.pipe .lost{background:repeating-linear-gradient(135deg,#b8323a 0 7px,#a52a33 7px 14px);border-radius:4px 32px 32px 4px;transition:flex-basis .25s}
-.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:18px}
-@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.pipe div{font-size:.9rem;padding-inline:12px}}
-.sl{margin-bottom:18px}.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
-.sl output{font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;height:28px;accent-color:var(--blue);margin:0}
-button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 16px;background:var(--blue-btn);color:#fff;cursor:pointer}
-button.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink2)}
-button[aria-pressed=false]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink2)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-block:8px 14px}
+:root{color-scheme:light;--page:#eef2f6;--card:#fff;--ink:#191919;--ink2:#5c6166;--grid:#e3e7eb;--blue:#257de0;--btn:#2370cd;--pale:#b6d5f8;--orange:#f47230;--bar:#0e3d7e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0d0f;--card:#191919;--ink:#efefef;--ink2:#a5a9ad;--grid:#303030;--blue:#338ced;--pale:#35506f;--orange:#e76624;--bar:#0c2a52}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.top{background:var(--bar);color:#fff}.in{max-width:1320px;margin:auto;padding-inline:20px}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:8px 0}
+h1{font-size:1.15rem;margin:0;padding-block:6px 10px}h1 span{font-weight:400;opacity:.85}
+[role=tablist]{display:flex;margin-left:auto}
+[role=tab]{font:inherit;color:#fff;background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px 10px;cursor:pointer;opacity:.85}
+[role=tab][aria-selected=true]{border-color:#fff;font-weight:650;opacity:1}
+main{padding-block:16px 28px}
+.bar1{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:14px}
+.bar1 label{font-weight:600}.bar1 input{font:inherit;font-weight:600;padding:9px 12px;border:1px solid var(--ink2);border-radius:8px;background:var(--card);color:var(--ink);width:min(100%,340px)}
+.g{display:grid;gap:14px;margin-bottom:14px}.k{grid-template-columns:repeat(4,minmax(0,1fr))}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.sim{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.card{background:var(--card);border-radius:10px;padding:16px 18px;min-width:0}
+h2{font-size:1rem;margin:0 0 2px}.m{color:var(--ink2);margin:0 0 10px;font-size:.87rem}
+.kl{color:var(--ink2);font-size:.87rem}.kv{font-size:1.9rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}.kn{font-size:.87rem}
+.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.84rem;color:var(--ink2);margin-bottom:4px}.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--ink2);font-size:12px}svg .v{fill:var(--ink);font-weight:650}
+.r{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 56px;gap:10px;align-items:center;padding-block:5px}.r .t{height:16px}.r b{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--blue)}.r .n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.r.o b{background:var(--pale)}.r.me span:first-child{font-weight:700}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:6px 8px 6px 0;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:.82rem;color:var(--ink2);font-weight:600}tr:last-child td{border:0}
+.sl{margin-bottom:12px}.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}.sl output{white-space:nowrap}.sl small{color:var(--ink2)}
+input[type=range]{width:100%;height:26px;margin:0;accent-color:var(--blue)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;background:var(--btn);color:#fff;cursor:pointer}.btns .s{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink2)}
+.res{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:end;margin-block:6px 12px}.res .kv{font-size:2.5rem}
+details{margin-block:4px 12px}summary{cursor:pointer;font-weight:600;font-size:.9rem;margin-bottom:8px}
+#tentang .card{max-width:760px}#tentang p{margin:0 0 12px}#tentang h2{margin-top:16px}#tentang h2:first-child{margin-top:0}
+a{color:var(--btn)}@media(prefers-color-scheme:dark){a{color:#84b9f3}}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.big{font-size:3.2rem;font-weight:700;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-dl{margin:18px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding-block:9px;border-top:1px solid var(--grid)}dt{color:var(--ink2)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.pick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0}
-.pick input{font:inherit;padding:10px 12px;border:1px solid var(--ink2);border-radius:8px;background:var(--card);color:var(--ink);width:min(100%,360px)}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.875rem;color:var(--ink2);margin:8px 0}
-.key i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px}
-svg{display:block;width:100%;height:auto}svg text{fill:var(--ink2);font-size:12px}svg .v{fill:var(--ink);font-weight:600}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:9px 10px;border-bottom:1px solid var(--grid);text-align:right;vertical-align:bottom}th:first-child,td:first-child{text-align:left}th{font-size:.85rem;color:var(--ink2)}tr.me td{font-weight:700}
-.bar{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 58px;gap:10px;align-items:center;padding-block:4px;font-size:.93rem}
-.bar .t{position:relative;height:18px}.bar .t b{position:absolute;top:0;height:18px}.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-details{margin-top:14px}summary{cursor:pointer;font-weight:600}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:7px 10px;border-radius:6px;font-size:.85rem;max-width:260px;z-index:5;white-space:pre-line}
-footer{border-top:1px solid var(--grid);padding-block:24px 48px;margin-top:40px}
-dd,.sl output{white-space:nowrap}
-@media(max-width:560px){.card{padding:16px}svg text{font-size:17px}.bar{grid-template-columns:minmax(0,1fr) 58px}.bar .t{grid-column:1/-1;grid-row:2}.sl label{align-items:end}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:6px 10px;border-radius:6px;font-size:.84rem;z-index:5;white-space:pre-line}
+@media(max-width:860px){.k{grid-template-columns:repeat(2,minmax(0,1fr))}.c2,.sim{grid-template-columns:minmax(0,1fr)}[role=tablist]{margin-left:-14px}h1 span{display:none}}
+@media(max-width:560px){.in{padding-inline:12px}.card{padding:14px}.kv{font-size:1.55rem}svg text{font-size:17px}[role=tab]{padding-inline:10px}[role=tablist]{margin-left:-10px}.r{grid-template-columns:minmax(0,125px) minmax(0,1fr) 50px;font-size:.9rem}}
 </style>
 </head>
 <body>
-<header class="wrap"><span class="brand">TIRTA-PEKA</span><nav aria-label="Bagian"><a href="#simulator">Simulator</a><a href="#pdam">Cari PDAM</a><a href="#faktor">Faktor</a><a href="#sejawat">Sejawat</a><a href="#batasan">Batasan</a></nav></header>
-<main class="wrap">
-<h1>Dari 100 liter air PDAM Kota Pekalongan, 32 liter hilang</h1>
-<div class="pipe" role="img" aria-label="Tahun 2022: 67,91 persen menjadi air berekening dan 32,09 persen hilang"><div class="ok" style="flex:67.91 1 0">68 liter tertagih</div><div class="lost" style="flex:32.09 1 0">32 liter hilang</div></div>
-<p class="mut">Data 2022. Air bisa hilang karena pipa bocor, meter tidak akurat, atau sambungan ilegal. Angka ini disebut <em>non-revenue water</em> (NRW). Target nasional pada 2029 adalah 25%.</p>
-
-<section id="simulator"><h2>Bagaimana jika pengelolaannya diperbaiki?</h2>
-<p class="mut">Geser indikator Perumda Tirtayasa dan lihat perkiraan model. Hasilnya bukan jaminan: model membaca pola dari 398 PDAM, bukan sebab-akibat.</p>
-<div class="two"><div class="card"><div id="sliders"></div><div class="btns"><button id="best">Samakan 3 indikator dengan PDAM papan atas</button><button class="sec" id="reset">Kembali ke 2022</button></div><p class="small mut" style="margin:0">Tombol pertama menaikkan penagihan, jam operasi, dan biaya diklat ke batas 25% PDAM teratas.</p></div>
-<div class="card" aria-live="polite"><h3>Perkiraan kehilangan air</h3><div class="big" id="pred"></div><p id="verdict" style="margin-top:8px"></p>
-<dl><div><dt>Perubahan dari perkiraan awal</dt><dd id="chg"></dd></div><div><dt id="volL">Air terselamatkan per tahun</dt><dd id="vol"></dd></div><div><dt>Yang dibutuhkan untuk 25%</dt><dd id="need"></dd></div></dl>
-<p class="small mut" style="margin-top:14px">Perkiraan awal model 32,69%; angka resminya 32,09%. Rata-rata galat model sekitar 9 poin persen untuk PDAM yang belum dikenalnya, jadi perubahan kecil jangan dibaca sebagai kepastian.</p></div></div></section>
-
-<section id="pdam"><h2>Cari PDAM di daerahmu</h2>
-<div class="pick"><label for="q">Kabupaten atau kota</label><input id="q" list="dl" autocomplete="off"><datalist id="dl"></datalist><span id="qmsg" class="small" role="status"></span></div>
-<div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"><div class="card"><h3 id="cname"></h3><p class="small mut" id="csub"></p><div class="key" id="ckey"></div><div id="chart"></div></div>
-<div class="card"><h3>Indikator 2022</h3><div class="scroll"><table id="ind"></table></div></div></div></section>
-
-<section id="faktor"><h2>Apa yang paling berkaitan dengan kehilangan air?</h2>
-<div class="btns"><button id="fN" aria-pressed="true">Seluruh Indonesia</button><button id="fP" aria-pressed="false">Kota Pekalongan 2022</button></div>
-<div class="card"><p class="small mut" id="fsub"></p><div class="key" id="fkey"></div><div id="bars"></div></div></section>
-
-<section id="sejawat"><h2>PDAM mirip dengan kehilangan air lebih rendah</h2>
-<p class="mut">Lima PDAM dengan profil paling dekat dengan Tirtayasa pada 2022. Praktik mereka layak dipelajari lebih dulu.</p>
-<div class="card scroll"><table id="peers"></table></div></section>
-
-<section id="batasan"><h2>Yang perlu diketahui sebelum memakai angka ini</h2>
-<p>Ini prototipe analisis, bukan pemantau kebocoran langsung. Datanya berhenti di tahun buku 2022.</p>
-<p>Model XGBoost hanya menjelaskan sekitar 24% variasi NRW pada PDAM yang belum pernah dilihatnya. Umur pipa, tekanan per zona, dan kondisi meter induk tidak tersedia dalam data.</p>
-<p>Simulator menunjukkan asosiasi, dan arahnya tidak selalu sesuai dugaan. Menaikkan tekanan, misalnya, bisa menaikkan perkiraan NRW. Keputusan lapangan tetap memerlukan audit neraca air.</p>
-<p>Volume air dihitung dari produksi 2022 sebesar 292 liter per detik.</p></section>
+<div class="top"><div class="in"><h1>TIRTA-PEKA <span>Dashboard kehilangan air PDAM</span></h1>
+<div role="tablist" aria-label="Tampilan"><button role="tab" id="t0" aria-controls="ringkasan">Ringkasan</button><button role="tab" id="t1" aria-controls="simulasi">Simulasi Pekalongan</button><button role="tab" id="t2" aria-controls="tentang">Tentang data</button></div></div></div>
+<main class="in">
+<div id="ringkasan" role="tabpanel" aria-labelledby="t0">
+ <div class="bar1"><label for="q">Pilih PDAM</label><input id="q" list="dl" autocomplete="off" placeholder="Ketik kabupaten atau kota"><datalist id="dl"></datalist><span id="qmsg" role="status"></span></div>
+ <div class="g k" id="kpi"></div>
+ <div class="g c2"><div class="card"><h2>Air yang hilang tiap tahun</h2><p class="m">Persentase dari air yang diproduksi</p><div class="key"><span><i style="background:var(--blue)"></i>PDAM ini</span><span><i style="background:var(--orange)"></i>Rata-rata nasional</span><span>Garis putus: target 25%</span></div><div id="chart"></div></div>
+ <div class="card"><h2>Posisi di antara PDAM lain, 2022</h2><p class="m" id="hsub"></p><div class="key"><span><i style="background:var(--blue)"></i>Kelompok PDAM ini</span><span><i style="background:var(--pale)"></i>PDAM lain</span><span>Mendatar: air hilang (%). Angka di atas batang: jumlah PDAM</span></div><div id="hist"></div></div></div>
+ <div class="g c2"><div class="card"><h2>Kondisi layanan, 2022</h2><p class="m">Dibandingkan nilai tengah semua PDAM</p><table id="ind"></table></div>
+ <div class="card"><h2>Faktor yang paling berkaitan dengan air hilang</h2><p class="m">Berlaku nasional, bukan khusus PDAM ini. Angka: rata-rata pengaruh pada perkiraan model, dalam poin persen.</p><div id="bars"></div></div></div>
+</div>
+<div id="simulasi" role="tabpanel" aria-labelledby="t1" hidden>
+ <div class="g sim"><div class="card"><h2>1. Ubah kondisi PDAM Kota Pekalongan</h2><p class="m">Geser ke kanan untuk menaikkan nilainya.</p><div id="sA"></div><details><summary>Indikator lain</summary><p class="m">Pada dua indikator ini, menaikkan nilai bisa membuat perkiraan air hilang ikut naik. Model membaca pola, bukan sebab-akibat.</p><div id="sB"></div></details><div class="btns"><button id="best">Coba setara PDAM papan atas</button><button class="s" id="reset">Kembalikan</button></div></div>
+ <div class="card" aria-live="polite"><h2>2. Lihat perkiraan air yang hilang</h2><div class="res"><div><div class="kl">Sekarang</div><div class="kv" id="now"></div></div><div><div class="kl">Setelah diubah</div><div class="kv" id="pred"></div></div></div><div id="meter"></div><p id="verdict" style="margin:12px 0 6px;font-weight:600"></p><p id="vol" style="margin:0 0 10px"></p><p class="m" style="margin:0">Perkiraan bisa meleset sekitar 9 poin, jadi selisih kecil belum tentu nyata. Nilai “sekarang” juga perkiraan model; angka resmi 2022 adalah 32,09%.</p></div></div>
+ <div class="card"><h2>PDAM mirip yang bisa dicontoh</h2><p class="m">Air hilang pada 2022. Lima PDAM ini profilnya paling mirip dan kehilangan airnya lebih rendah.</p><div id="peers"></div></div>
+</div>
+<div id="tentang" role="tabpanel" aria-labelledby="t2" hidden><div class="card">
+ <h2>Apa itu air hilang?</h2><p>Air yang sudah diproduksi PDAM tetapi tidak menjadi pendapatan, misalnya karena pipa bocor, meter tidak akurat, atau sambungan ilegal. Istilah teknisnya <em>non-revenue water</em> (NRW). Pemerintah menargetkan 25% pada 2029.</p>
+ <h2>Dari mana datanya?</h2><p>Olahan dari Buku Kinerja BUMD Air Minum <a href="https://data.pu.go.id/sites/default/files/Wilayah%202_2022.pdf">2022</a> dan <a href="https://data.pu.go.id/sites/default/files/Wilayah%202_2023.pdf">2023</a>, Kementerian PU. Isinya 398 PDAM, tahun 2019 sampai 2022. <a href="data/panel_bumd.csv" download>Unduh data (CSV)</a></p>
+ <h2>Seberapa bisa dipercaya simulasinya?</h2><p>Model XGBoost ini hanya menjelaskan sekitar 24% perbedaan air hilang pada PDAM yang belum dikenalnya. Umur pipa, tekanan per zona, dan kondisi meter induk tidak ada dalam data. Pakai hasilnya untuk memilih prioritas, lalu periksa di lapangan.</p>
+ <p>Volume air dihitung dari produksi 2022, yaitu 292 liter per detik.</p>
+ <h2>Status</h2><p style="margin:0">Ini prototipe penelitian, bukan pemantau kebocoran langsung dan bukan situs resmi Kementerian PU atau Perumda Tirtayasa.</p></div></div>
 </main>
-<footer class="wrap small mut"><p>Sumber: olahan dari Buku Kinerja BUMD Air Minum <a href="https://data.pu.go.id/sites/default/files/Wilayah%202_2022.pdf">2022</a> dan <a href="https://data.pu.go.id/sites/default/files/Wilayah%202_2023.pdf">2023</a>, Kementerian PU. Bukan situs resmi Kementerian PU atau Perumda Tirtayasa.</p><p><a href="data/panel_bumd.csv" download>Unduh data olahan (CSV)</a></p></footer>
 <div id="tip" hidden></div>
 <script src="data/data.js"></script>
 <script>
 const D=TP,S=D.sim,$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const F=(x,d=2)=>x==null?'–':x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
-const sg=(x,d=2)=>(x>0?'+':x<0?'−':'')+F(Math.abs(x),d);
-const NM={efektivitas_penagihan:['Efektivitas penagihan','%'],jam_operasi:['Jam operasi per hari','jam'],biaya_diklat:['Biaya diklat dari biaya pegawai','%'],penggantian_meter:['Penggantian meter air','%'],tekanan_sambungan:['Pelanggan bertekanan memadai','%'],cakupan_pelayanan:['Cakupan pelayanan','%'],konsumsi_domestik:['Konsumsi per sambungan','m³/bulan'],efisiensi_produksi:['Efisiensi produksi','%'],rasio_kas:['Rasio kas',''],kota:['Berstatus kota',''],roe:['ROE',''],rasio_operasi:['Rasio operasi','']};
-/* simulator: pohon XGBoost yang sama dengan model penelitian */
-function predict(v){const f=v.map(Math.fround);let s=S.b0;for(let t of S.trees){while(Array.isArray(t))t=f[t[0]]<Math.fround(t[1])?t[2]:t[3];s+=t}return s}
-window.predict=predict;
-const val=S.v0.slice();
-$('sliders').innerHTML=S.free.map((k,i)=>`<div class="sl"><label for="s${i}"><span>${NM[k][0]}</span><output id="o${i}" for="s${i}"></output></label><input type="range" id="s${i}" min="${S.lim[k][0]}" max="${S.lim[k][1]}" step="${k=='jam_operasi'?1:.01}"></div>`).join('');
-function sim(){S.free.forEach((k,i)=>{$('s'+i).value=val[i];$('o'+i).textContent=F(val[i],k=='jam_operasi'?0:1)+' '+NM[k][1]});
- const p=predict(val),d=p-S.base,n=Math.abs(d)<.005?0:d,vol=Math.round(S.prod*Math.abs(n)/100);
- $('pred').textContent=F(p)+'%';$('chg').textContent=sg(n)+' poin';$('volL').textContent=n>0?'Tambahan air hilang per tahun':'Air terselamatkan per tahun';$('vol').textContent=F(vol,0)+' m³';
- $('need').textContent=F(Math.round(S.prod*(S.actual-25)/100),0)+' m³';
- $('verdict').textContent=p<=25?'Perkiraan ini mencapai target 25%.':`Masih ${F(p-25,1)} poin di atas target 25%.`}
-S.free.forEach((k,i)=>$('s'+i).addEventListener('input',e=>{val[i]=+e.target.value;sim()}));
-$('reset').onclick=()=>{S.v0.forEach((x,i)=>val[i]=x);sim()};
-$('best').onclick=()=>{S.free.forEach((k,i)=>val[i]=i<3?S.p75[k]:S.v0[i]);sim()};sim();
+const F=(x,d=1)=>x==null?'–':x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+/* tab */
+const tabs=['ringkasan','simulasi','tentang'];
+function tab(i,f){tabs.forEach((t,j)=>{$(t).hidden=i!=j;$('t'+j).setAttribute('aria-selected',i==j);$('t'+j).tabIndex=i==j?0:-1});if(f){$('t'+i).focus();history.replaceState(null,'','#'+tabs[i])}}
+tabs.forEach((t,i)=>{$('t'+i).onclick=()=>tab(i,1);$('t'+i).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)tab((i+d+3)%3,1)}});
+const go=()=>tab(Math.max(0,tabs.indexOf(location.hash.slice(1))));addEventListener('hashchange',go);go();
 /* tooltip */
-const tip=$('tip');function show(e,t){tip.textContent=t;tip.hidden=false;const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-r.width-6,e.clientX+12))+'px';tip.style.top=Math.max(6,e.clientY-r.height-12)+'px'}const hide=()=>tip.hidden=true;
-/* cari PDAM */
-const by=new Map(D.bumd.map(b=>[b.w.toLowerCase(),b]));$('dl').innerHTML=D.bumd.map(b=>`<option value="${E(b.w)}">`).join('');
-function draw(b){$('cname').textContent=b.n;$('csub').textContent=[b.p,b.k&&b.k!='-'?'Kinerja 2022: '+b.k.toLowerCase():null].filter(Boolean).join(' · ');
- const W=520,H=270,L=38,R=16,T=14,B=30,mx=Math.max(50,Math.ceil(Math.max(...b.nrw.filter(x=>x!=null),0)/10)*10),x=i=>L+12+i*(W-L-R-24)/3,y=v=>T+(1-v/mx)*(H-T-B),st=mx>60?20:10;
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tren NRW ${E(b.n)}; nilai lengkap di tabel">`;
- for(let v=0;v<=mx;v+=st)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
+const tip=$('tip');function tips(root){root.querySelectorAll('[data-t]').forEach(r=>{r.onpointermove=e=>{tip.textContent=r.dataset.t;tip.hidden=false;const b=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-b.width-6,e.clientX+12))+'px';tip.style.top=Math.max(6,e.clientY-b.height-12)+'px'};r.onpointerleave=()=>tip.hidden=true})}
+/* ringkasan */
+const all=D.bumd.map(b=>b.nrw[3]).filter(x=>x!=null),nat=D.natMean[3],W=560,H=215;
+const card=(l,v,n)=>`<div class="card"><div class="kl">${l}</div><div class="kv">${v}</div><div class="kn">${n}</div></div>`;
+function draw(b){const v=b.nrw[3],no='Tidak ada data 2022';
+ const rank=v==null?0:all.filter(x=>x<v).length+1,d=v==null?0:v-nat,g=v==null?0:v-25;
+ $('kpi').innerHTML=card('Air hilang 2022',v==null?'–':F(v)+'%',v==null?no:`${F(v,0)} dari setiap 100 liter`)
+ +card('Dibanding rata-rata nasional',v==null?'–':F(Math.abs(d))+' poin',v==null?no:`${d<0?'Lebih baik':'Lebih buruk'} dari ${F(nat)}%`)
+ +card('Jarak ke target 25%',v==null?'–':g<=0?'Tercapai':F(g)+' poin',v==null?no:g<=0?`${F(-g)} poin di bawah target`:'Masih harus diturunkan')
+ +card('Peringkat nasional',v==null?'–':`${rank} <span style="font-size:1rem;font-weight:400">dari ${all.length}</span>`,v==null?no:'Peringkat 1 paling sedikit kehilangan air');
+ const L=40,R=52,T=10,B=26,mx=Math.max(50,Math.ceil(Math.max(0,...b.nrw)/10)*10),x=i=>L+14+i*(W-L-R-28)/3,y=q=>T+(1-q/mx)*(H-T-B),st=mx>60?25:10;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Air hilang 2019 sampai 2022: ${D.years.map((t,i)=>t+' '+(b.nrw[i]==null?'tidak ada data':F(b.nrw[i])+' persen')).join(', ')}">`;
+ for(let q=0;q<=mx;q+=st)s+=`<line x1="${L}" x2="${W-R}" y1="${y(q)}" y2="${y(q)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(q)+4}" text-anchor="end">${q}%</text>`;
  s+=`<line x1="${L}" x2="${W-R}" y1="${y(25)}" y2="${y(25)}" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
- D.years.forEach((t,i)=>s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${t}</text>`);
- [[D.natMean,'var(--orange)'],[b.nrw,'var(--blue)']].forEach(([a,c])=>{let p='',pen=0;a.forEach((v,i)=>{if(v==null)pen=0;else{p+=(pen?'L':'M')+x(i)+' '+y(v);pen=1}});s+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`;a.forEach((v,i)=>{if(v!=null)s+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${c}" stroke="var(--card)" stroke-width="2"/>`})});
- D.years.forEach((t,i)=>s+=`<rect class="h" data-i="${i}" x="${x(i)-70}" y="0" width="140" height="${H}" fill="transparent"/>`);
- $('chart').innerHTML=s+'</svg><details><summary>Lihat sebagai tabel</summary><div class="scroll"><table><tr><th>Tahun</th><th>PDAM ini</th><th>Nasional</th></tr>'+D.years.map((t,i)=>`<tr><td>${t}</td><td>${b.nrw[i]==null?'–':F(b.nrw[i])+'%'}</td><td>${F(D.natMean[i])}%</td></tr>`).join('')+'</table></div></details>';
- document.querySelectorAll('.h').forEach(r=>{r.onpointermove=e=>{const i=+r.dataset.i;show(e,`${D.years[i]}\nPDAM ini: ${b.nrw[i]==null?'tidak ada data':F(b.nrw[i])+'%'}\nRata-rata nasional: ${F(D.natMean[i])}%\nTarget 2029: 25%`)};r.onpointerleave=hide});
- $('ckey').innerHTML='<span><i style="background:var(--blue)"></i>PDAM ini</span><span><i style="background:var(--orange)"></i>Rata-rata nasional</span><span>Garis putus: target 25%</span>';
- $('ind').innerHTML='<tr><th>Indikator</th><th>PDAM ini</th><th>Median nasional</th></tr>'+D.cols.map((c,i)=>`<tr><td>${NM[c][0]} (${NM[c][1]})</td><td>${F(b.f[i],1)}</td><td>${F(D.med[i],1)}</td></tr>`).join('')}
-function pick(){const t=$('q').value.trim().toLowerCase();let b=by.get(t);if(!b&&t.length>2){const m=D.bumd.filter(z=>(z.w+' '+z.n).toLowerCase().includes(t));if(m.length==1)b=m[0];else{$('qmsg').textContent=m.length?`${m.length} PDAM cocok. Pilih salah satu dari daftar.`:'Tidak ditemukan. Coba nama kabupaten atau kota.';return}}if(b){$('qmsg').textContent='';draw(b)}}
-$('q').addEventListener('input',()=>{if(by.has($('q').value.trim().toLowerCase()))pick()});$('q').addEventListener('change',pick);$('q').addEventListener('focus',e=>e.target.select());
-$('q').value='Kota Pekalongan';draw(D.bumd.find(b=>b.id=='KOTA PEKALONGAN'));
-/* faktor */
-function factors(loc){$('fN').setAttribute('aria-pressed',!loc);$('fP').setAttribute('aria-pressed',loc);
- const a=loc?D.local.map(r=>[r[0].replace(' (log)',''),r[2]]):Object.entries(D.shap).map(([k,v])=>[({pertumbuhan_pelanggan:'Pertumbuhan pelanggan',pegawai_per_1000:'Pegawai/1.000 pelanggan',solvabilitas:'Solvabilitas',rasio_diklat:'Rasio diklat',penyelesaian_aduan:'Penyelesaian aduan'})[k]||NM[k][0],v]);
- a.sort((p,q)=>Math.abs(q[1])-Math.abs(p[1]));const t=a.slice(0,10),m=Math.max(...t.map(r=>Math.abs(r[1])));
- $('fsub').textContent=loc?'Seberapa jauh tiap faktor menggeser perkiraan untuk Tirtayasa dari rata-rata model (33,74%), dalam poin persen. Sepuluh terbesar.':'Rata-rata besarnya pengaruh tiap faktor pada perkiraan model, dalam poin persen. Tidak menunjukkan arah. Sepuluh terbesar.';
- $('fkey').innerHTML=loc?'<span><i style="background:var(--red)"></i>+ menaikkan perkiraan</span><span><i style="background:var(--blue)"></i>− menurunkan perkiraan</span>':'';
- $('bars').innerHTML=t.map(([n,v])=>{const w=Math.abs(v)/m*(loc?50:100);return`<div class="bar" data-t="${E(n)}: ${loc?sg(v):F(v)} poin"><span>${E(n)}</span><span class="t"><b style="width:${w}%;left:${loc?(v<0?50-w:50):0}%;background:${loc&&v>0?'var(--red)':'var(--blue)'};border-radius:${loc&&v<0?'4px 0 0 4px':'0 4px 4px 0'}"></b></span><span class="n">${loc?sg(v):F(v)}</span></div>`}).join('');
- document.querySelectorAll('.bar').forEach(r=>{r.onpointermove=e=>show(e,r.dataset.t);r.onpointerleave=hide})}
-$('fN').onclick=()=>factors(false);$('fP').onclick=()=>factors(true);factors(false);
-/* sejawat */
-const pc=['efektivitas_penagihan','tekanan_sambungan','penggantian_meter','jam_operasi'];
-$('peers').innerHTML='<tr><th>PDAM</th><th>Air hilang (%)</th>'+pc.map(c=>`<th>${NM[c][0]} (${NM[c][1]})</th>`).join('')+'</tr>'+D.peers.map((id,i)=>{const b=D.bumd.find(z=>z.id==id);return`<tr class="${i?'':'me'}"><td>${E(b.n)}</td><td>${F(b.nrw[3])}</td>${pc.map(c=>`<td>${F(b.f[D.cols.indexOf(c)],1)}</td>`).join('')}</tr>`}).join('');
+ [[D.natMean,'var(--orange)'],[b.nrw,'var(--blue)']].forEach(([a,c])=>{let p='',on=0;a.forEach((q,i)=>{if(q==null)on=0;else{p+=(on?'L':'M')+x(i)+' '+y(q);on=1}});s+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="2"/>`;a.forEach((q,i)=>{if(q!=null)s+=`<circle cx="${x(i)}" cy="${y(q)}" r="5" fill="${c}" stroke="var(--card)" stroke-width="2"/>`})});
+ if(v!=null)s+=`<text class="v" x="${x(3)+10}" y="${y(v)+(v<nat?13:-4)}">${F(v)}%</text>`;
+ D.years.forEach((t,i)=>s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${t}</text><rect data-t="${t}\nPDAM ini: ${b.nrw[i]==null?'tidak ada data':F(b.nrw[i])+'%'}\nNasional: ${F(D.natMean[i])}%" x="${x(i)-75}" y="0" width="150" height="${H}" fill="transparent"/>`);
+ $('chart').innerHTML=s+'</svg>';
+ const bn=Array(10).fill(0),ix=q=>Math.min(9,Math.floor(q/10));all.forEach(q=>bn[ix(q)]++);const me=v==null?-1:ix(v),hm=Math.max(...bn),bw=(W-20)/10;
+ $('hsub').textContent=v==null?no:`${all.filter(q=>q>v).length} PDAM kehilangan air lebih banyak, ${rank-1} lebih sedikit`;
+ s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Jumlah PDAM menurut persentase air hilang">`;
+ bn.forEach((n,i)=>{const h=n/hm*(H-58),X=10+i*bw+bw/2-12,Y=H-34-h;s+=`<path d="M${X} ${H-34}V${Y+Math.min(4,h)}q0 ${-Math.min(4,h)} 4 ${-Math.min(4,h)}h16q4 0 4 ${Math.min(4,h)}V${H-34}z" fill="${i==me?'var(--blue)':'var(--pale)'}"/><text class="${i==me?'v':''}" x="${X+12}" y="${Y-5}" text-anchor="middle">${n}</text><text x="${X+12}" y="${H-18}" text-anchor="middle">${i==9?'90+':i*10+'–'+(i*10+9)}</text><rect data-t="Air hilang ${i*10} sampai ${i==9?100:'di bawah '+(i+1)*10}%: ${n} PDAM" x="${10+i*bw}" y="0" width="${bw}" height="${H}" fill="transparent"/>`});
+ $('hist').innerHTML=s+`<line x1="10" x2="${W-10}" y1="${H-34}" y2="${H-34}" stroke="var(--grid)"/></svg>`;
+ const I=[['Tagihan yang berhasil ditagih',0,'%'],['Jam air mengalir per hari',1,''],['Pelanggan dengan tekanan air cukup',2,'%'],['Meter air yang diganti',3,'%'],['Penduduk yang terlayani',4,'%']];
+ $('ind').innerHTML='<tr><th>Kondisi</th><th>PDAM ini</th><th>Nilai tengah</th></tr>'+I.map(([n,i,u])=>`<tr><td>${n}</td><td>${b.f[i]==null?'–':F(b.f[i])+u}</td><td>${F(D.med[i])+u}</td></tr>`).join('');
+ tips($('ringkasan'))}
+const by=new Map(D.bumd.map(b=>[b.w.toLowerCase(),b]));$('dl').innerHTML=D.bumd.map(b=>`<option value="${E(b.w)}">`).join('');
+function pick(){const t=$('q').value.trim().toLowerCase();if(!t)return;let b=by.get(t);if(!b){const m=D.bumd.filter(z=>(z.w+' '+z.n).toLowerCase().includes(t));if(m.length!=1){$('qmsg').textContent=m.length?`${m.length} PDAM cocok, pilih dari daftar`:'Tidak ditemukan, coba nama kabupaten atau kota';return}b=m[0]}$('q').value=b.w;$('qmsg').textContent=b.n;draw(b)}
+$('q').oninput=()=>by.has($('q').value.trim().toLowerCase())&&pick();$('q').onchange=pick;$('q').onfocus=e=>e.target.select();$('q').value='Kota Pekalongan';pick();
+const FN={konsumsi_domestik:'Pemakaian air pelanggan',efisiensi_produksi:'Pemakaian kapasitas produksi',rasio_kas:'Kondisi kas',tekanan_sambungan:'Tekanan air',efektivitas_penagihan:'Kelancaran penagihan'};
+const top5=Object.entries(D.shap).slice(0,5);$('bars').innerHTML=top5.map(([k,v])=>`<div class="r" data-t="${FN[k]}: ${F(v,2)} poin"><span>${FN[k]}</span><span class="t"><b style="width:${v/top5[0][1]*100}%"></b></span><span class="n">${F(v)}</span></div>`).join('');
+/* simulasi: pohon XGBoost yang sama dengan model penelitian */
+function predict(v){const f=v.map(Math.fround);let s=S.b0;for(let t of S.trees){while(Array.isArray(t))t=f[t[0]]<Math.fround(t[1])?t[2]:t[3];s+=t}return s}
+const SN=[['Tagihan yang berhasil ditagih','%'],['Jam air mengalir per hari',' jam'],['Dana pelatihan pegawai','%','dari biaya pegawai'],['Meter air yang diganti','%'],['Pelanggan dengan tekanan air cukup','%']],val=S.v0.slice();
+S.free.forEach((k,i)=>$(i<3?'sA':'sB').insertAdjacentHTML('beforeend',`<div class="sl"><label for="s${i}"><span>${SN[i][0]} <small>${SN[i][2]||''}</small></span><output id="o${i}" for="s${i}"></output></label><input type="range" id="s${i}" min="${S.lim[k][0]}" max="${S.lim[k][1]}" step="${i==1?1:.01}"></div>`));
+function sim(){val.forEach((x,i)=>{$('s'+i).value=x;$('o'+i).textContent=F(x,i==1?0:1)+SN[i][1]});
+ const p=predict(val),d=p-S.base,n=Math.abs(d)<.005?0:d,m=F(Math.round(S.prod*Math.abs(n)/100),0),X=q=>q/50*520+10;
+ $('now').textContent=F(S.base,2)+'%';$('pred').textContent=F(p,2)+'%';
+ $('meter').innerHTML=`<svg viewBox="0 0 540 66" role="img" aria-label="Perkiraan ${F(p)} persen, target 25 persen"><rect x="10" y="26" width="520" height="16" rx="4" fill="var(--pale)"/><path d="M10 26H${X(p)-4}q4 0 4 4v8q0 4-4 4H10z" fill="var(--blue)"/><line x1="${X(25)}" x2="${X(25)}" y1="18" y2="48" stroke="var(--ink)" stroke-width="2"/><text class="v" x="${X(25)}" y="13" text-anchor="middle">Target 25%</text><text x="10" y="62">0%</text><text x="530" y="62" text-anchor="end">50%</text></svg>`;
+ $('verdict').textContent=p<=25?'Target 25% tercapai dalam perkiraan ini.':`Belum cukup: masih ${F(p-25)} poin di atas target.`;
+ $('vol').textContent=!n?`Geser salah satu indikator untuk melihat dampaknya. Mencapai target berarti menyelamatkan ${F(Math.round(S.prod*(S.actual-25)/100),0)} m³ air per tahun.`:n<0?`Turun ${F(-n,2)} poin, setara ${m} m³ air terselamatkan per tahun.`:`Naik ${F(n,2)} poin, setara tambahan ${m} m³ air hilang per tahun.`}
+S.free.forEach((k,i)=>$('s'+i).oninput=e=>{val[i]=+e.target.value;sim()});
+$('reset').onclick=()=>{S.v0.forEach((x,i)=>val[i]=x);sim()};$('best').onclick=()=>{S.free.forEach((k,i)=>val[i]=i<3?S.p75[k]:S.v0[i]);sim()};sim();
+const P=D.peers.map(id=>D.bumd.find(b=>b.id==id)).sort((a,b)=>a.nrw[3]-b.nrw[3]);
+$('peers').innerHTML=P.map(b=>{const me=b.id=='KOTA PEKALONGAN';return`<div class="r ${me?'me':'o'}" data-t="${E(b.n)}: ${F(b.nrw[3],2)}%"><span>${E(b.w)}</span><span class="t"><b style="width:${b.nrw[3]/40*100}%"></b></span><span class="n">${F(b.nrw[3])}%</span></div>`}).join('');
+tips(document);
 </script>
 </body></html>
